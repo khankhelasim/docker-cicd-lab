@@ -1,0 +1,16 @@
+services:
+  app:
+    environment:
+      - NODE_ENV=staging
+      - APP_VERSION=${APP_VERSION}
+    ports:
+      - "3001:3000"
+
+  mongo:
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=${STAGING_MONGO_USERNAME}
+      - MONGO_INITDB_ROOT_PASSWORD=${STAGING_MONGO_PASSWORD}
+      - MONGO_INITDB_DATABASE=stagingdb
+
+  redis:
+    command: redis-server --requirepass ${STAGING_REDIS_PASSWORD}
